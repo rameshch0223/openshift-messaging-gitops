@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab-demo
+  template:
+    metadata:
+      labels:
+        app: lab-demo
+    spec:
+      containers:
+        - name: demo
+          image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+          command:
+            - /bin/sh
+            - -c
+            - 'while true; do echo "Messaging lab v1"; sleep 60; done'
